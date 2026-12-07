@@ -2,6 +2,8 @@
 
 > Objetivo: RPO ≤ 24 h y RTO < 1 h sin pagar Supabase Pro.
 > El plan de Google Drive (2 TB) ya está pagado; el costo incremental es US$0.
+>
+> **Estado (07/12/2026):** workflow y scripts implementados. Falta configurar los secretos, ejecutar la primera copia y probar una restauración.
 
 ---
 
@@ -10,7 +12,7 @@
 | Elemento | Método | Nota |
 |---|---|---|
 | Esquema y datos de negocio | `supabase db dump` o `pg_dump` vía session pooler | Incluye `audit_log` |
-| Tablas en JSON/CSV | Script Node con `service_role` | Legible y fácil de restaurar por tabla |
+| Tablas en JSON | `scripts/export-json.mjs` con `service_role` | Legible y fácil de restaurar por tabla |
 | PDFs emitidos | Descarga del bucket `edp/` | También se pueden regenerar desde `edp_items`, pero se respalda el original |
 | Manifest | `manifest.json` | Fecha, conteos, tamaños, SHA-256 y versión de la app |
 | Usuarios de Auth | Manual (son 2) o dump del esquema `auth` | Se recrean si es necesario |
@@ -43,11 +45,30 @@ Programado a las **03:00 America/Santiago** (06:00 UTC, ajustar por horario de v
 5. Script `scripts/export-storage.mjs`: descarga el bucket `edp/`.
 6. Generar `manifest.json` con conteos, tamaños y SHA-256.
 7. `tar` + `age`.
-8. `rclone copy` a `gdrive:LTJ-APP/backups/YYYY-MM-DD/`.
+8. `rclone copy` a `gdrive:LTJ-APP/backups/daily/YYYY-MM-DD/`.
 9. Limpieza de retención.
 10. Si algo falla, el workflow falla y GitHub notifica por correo.
 
 Consumo estimado: **3–5 minutos diarios** (~150 min/mes), dentro de los 2.000 min gratis.
+
+### Implementación en el repo
+
+- `.github/workflows/backup.yml` — cron `0 6 * * *` (06:00 UTC; 03:00 en Chile con horario de verano) y ejecución manual `workflow_dispatch`.
+- `scripts/export-json.mjs` — tablas de negocio a `backup/json/`, con paginación de 1000.
+- `scripts/export-storage.mjs` — descarga recursiva del bucket `edp/` a `backup/storage/`.
+- `scripts/backup-manifest.mjs` — conteos, tamaños y SHA-256 de cada archivo.
+- El paquete se cifra con `age`; el `backup.tar.gz` sin cifrar se borra en el runner.
+- `backup/`, `backup.tar.gz` y `backup.tar.gz.age` están en `.gitignore`.
+
+### Primera puesta en marcha
+
+1. Generar el par de claves: `age-keygen -o age.txt`. Guardar la clave privada en el gestor de contraseñas y copiar la pública a `AGE_PUBLIC_KEY`.
+2. Configurar `rclone` con el remote `gdrive` y copiar `rclone.conf` completo a `RCLONE_CONFIG`.
+3. Crear los 5 secretos en GitHub Actions (tabla de la sección 4).
+4. Ejecutar el workflow con **Run workflow**.
+5. Verificar que aparezca `gdrive:LTJ-APP/backups/daily/YYYY-MM-DD/backup.tar.gz.age`.
+6. Descargar el archivo, descifrarlo con la clave privada y revisar `manifest.json`.
+7. Programar la prueba de restauración de la sección 6.
 
 ---
 
@@ -78,7 +99,7 @@ Usar el client ID propio de rclone evita el problema de refresh tokens que expir
 
 - **90 copias diarias**.
 - **12 copias mensuales** (día 1 de cada mes).
-- Limpieza con `rclone delete --min-age 90d` sobre `daily/`; las mensuales se conservan aparte.
+- El workflow borra `daily/` con `rclone delete --min-age 90d` y `monthly/` con `--min-age 365d`.
 - El espacio usado será < 1 GB, muy por debajo de los 2 TB.
 
 ---
@@ -86,8 +107,8 @@ Usar el client ID propio de rclone evita el problema de refresh tokens que expir
 ## 6. Restauración (trimestral)
 
 1. Crear un proyecto Supabase de prueba (o usar Supabase local).
-2. Restaurar `backup.sql` con `psql`.
-3. Subir los PDFs al bucket `edp/`.
+2. Restaurar `backup.sql` con `psql`. Si el dump quedó solo con el esquema, importar los JSON de `backup/json/` como fuente de datos.
+3. Recrear los usuarios de Auth (son 2) y subir los PDFs al bucket `edp/`. Si los creas manualmente, conserva los mismos UUID; si cambian, ajusta `profiles.id` y las FKs `created_by` de reports/EDP.
 4. Verificar:
    - Conteo de `reports`, `edp`, `edp_pagos`, `audit_log`.
    - Que los totales de un EDP conocido coincidan.

@@ -80,4 +80,4 @@ Si `v_edp_estado` no devuelve filas, es normal: aún no hay EDP.
 - `.env.local` configurado con la publishable key.
 - Usuarios `martin@example.com` y `cesar@example.com` creados, confirmados y con rol `admin`.
 - Catálogos cargados, **Reports CRUD**, **EDP/PDF con HES y pagos**, **alertas** y **borrador/outbox offline** implementados y probados.
-- Siguiente: backup diario y cobertura E2E.
+- Siguiente: configurar secretos del backup, probar restauración y ampliar cobertura E2E.

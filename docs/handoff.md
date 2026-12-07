@@ -11,7 +11,7 @@ Copiar y pegar al iniciar:
 Proyecto LTJ APP en C:\LTJ APP (Vite + React 19 + TS + Tailwind 4 + PWA + Supabase).
 Lee primero AGENTS.md y docs/handoff.md, y luego context.md.
 Estado: auth, catálogos, Reports CRUD, EDP/PDF con HES y pagos, alertas y borrador/outbox offline
-implementados y probados. Pending: backup a Google Drive, ampliar tests E2E y cerrar Figma.
+implementados y probados. Pending: configurar secretos del backup y probar restauración, ampliar tests E2E y cerrar Figma.
 Usa npm.cmd / npx.cmd. No guardes contraseñas ni service_role en el repo.
 Antes de tocar esquema, carga la skill supabase-postgres-best-practices y revisa las tablas.
 No hagas commit sin confirmación. Siguiente tarea: <indicar aquí>.
@@ -122,6 +122,7 @@ La contraseña **no está guardada** en el repo ni en la documentación. El usua
 - `supabase/migrations/*` — esquema y funciones.
 - `supabase/seed.sql` — catálogos iniciales.
 - `docs/*` — stack, EDP, PWA, backup, mockups, análisis.
+- `.github/workflows/backup.yml` + `scripts/export-json.mjs`, `scripts/export-storage.mjs`, `scripts/backup-manifest.mjs` — respaldo diario cifrado.
 
 ### Detalles de implementación
 
@@ -226,7 +227,7 @@ Verificado:
 
 ## 6. Limitaciones y riesgos conocidos
 
-- **Sin backup automático** todavía. El plan y los pasos están en `docs/backup.md`; no está implementado.
+- **Backup implementado, no ejecutado todavía.** Workflow y scripts listos; faltan los 5 secretos, la primera copia y la prueba de restauración.
 - **Tests unitarios y CI**: Vitest cubre `syncOutbox` (éxito, `client_id` repetido, conflicto de boleta y error de red), `registrarPago` y el cálculo de inactividad. Falta Playwright para login, EDP/PDF, HES, pagos y offline real. GitHub Actions corre lint, typecheck, test y build.
 - **Figma MCP bloqueado** por cupo. No bloquea el código.
 - **`fecha_envio`** se fija al día de generación; no hay UI para editarla. Se puede actualizar en `edp`.
@@ -246,10 +247,10 @@ Verificado:
 
 ## 7. Próximos pasos recomendados
 
-1. **Backup diario a Google Drive**
-   - Implementar `docs/backup.md`: GitHub Actions + `supabase db dump` + JSON/PDFs + `age` + `rclone`.
-   - Secretos: `SUPABASE_DB_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RCLONE_CONFIG`, `AGE_PUBLIC_KEY`.
-   - Probar una restauración real.
+1. **Configurar el backup diario**
+   - Workflow y scripts ya están en el repo (`docs/backup.md`).
+   - Crear los 5 secretos: `SUPABASE_DB_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RCLONE_CONFIG`, `AGE_PUBLIC_KEY`.
+   - Ejecutar `workflow_dispatch`, verificar el `.age` en Drive y probar una restauración real.
 2. **Ampliar tests y CI**
    - Ya existe Vitest para `syncOutbox`, `registrarPago` y el cálculo de inactividad, más un workflow de lint/typecheck/test/build.
    - Falta Playwright: login, report, EDP/PDF, HES, pago y offline real.

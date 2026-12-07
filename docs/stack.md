@@ -79,7 +79,7 @@ Next.js sigue siendo válido si más adelante aparece una necesidad real de serv
 - **Frecuencia diaria** (03:00 America/Santiago). Los datos son de cobranza; una ventana de 7 días es demasiado.
 - **Contenido:** dump SQL (`supabase db dump` o `pg_dump` vía session pooler), export JSON/CSV de las tablas de negocio, PDFs del bucket `edp/` y un `manifest.json` con conteos, tamaños y SHA-256.
 - **Cifrado:** el paquete se cifra con `age` antes de subirlo. La clave privada queda fuera del repo y de GitHub; la pública puede vivir en el repo. Alternativa: `gpg --symmetric` con passphrase en un gestor de contraseñas.
-- **Destino:** `gdrive:LTJ-APP/backups/YYYY-MM-DD/` vía rclone. El token de rclone va en un GitHub Secret; la cuenta de Google debe tener 2FA.
+- **Destino:** `gdrive:LTJ-APP/backups/daily/YYYY-MM-DD/` (y `monthly/YYYY-MM/` el día 1) vía rclone. El token de rclone va en un GitHub Secret; la cuenta de Google debe tener 2FA.
 - **Retención:** 90 copias diarias + 12 mensuales; el workflow elimina las más antiguas.
 - **Restauración:** prueba trimestral en un Supabase local o en un proyecto de prueba. Un backup no verificado no cuenta.
 - **Usuarios de Auth:** son 2 y se recrean manualmente; si se quiere un respaldo completo, incluir el esquema `auth` en el dump.
@@ -272,9 +272,9 @@ Esto se migra en Figma cuando el cupo MCP se restablezca; el código puede avanz
 4. ✅ Reports CRUD + borrador/outbox offline con IndexedDB y sincronización automática.
 5. ✅ EDP: snapshot, PDF, Storage, HES y pagos parciales, probado end-to-end.
 6. ✅ Alertas de vencimiento, HES y saldo; auditoría global y por registro.
-7. PWA, backup diario a Google Drive, deploy a Cloudflare Pages con `app.leontribujuda.cl`.
+7. PWA ✅; backup diario implementado (faltan secretos y restauración); deploy a Cloudflare Pages pendiente con `app.leontribujuda.cl`.
 
-**Estado 07/12/2026:** pasos 1–6 completados. Login real, catálogos, Reports CRUD, borrador/outbox offline, EDP/PDF, HES, pagos, alertas y auditoría probados contra Supabase. Tests unitarios (Vitest) y CI existen; falta backup y cobertura E2E.
+**Estado 07/12/2026:** pasos 1–6 completados. Login real, catálogos, Reports CRUD, borrador/outbox offline, EDP/PDF, HES, pagos, alertas y auditoría probados contra Supabase. Tests unitarios (Vitest) y CI existen; backup implementado, faltan secretos/restauración y cobertura E2E.
 
 ---
 

@@ -17,7 +17,7 @@
 - **Alertas:** página `/alertas` y campana con badge; vencimientos, HES pendiente y saldo. Home muestra por cobrar y HES pendientes.
 - **Auditoría:** página `/auditoria` solo admin, con filtros por entidad/acción/fecha/ID y detalle antes/después; enlaces “Historial” desde EDP y reports.
 - **Offline:** borrador en IndexedDB con restauración al reabrir; outbox con sincronización automática al volver la conexión y reintento manual.
-- **Pendiente:** backup diario y cobertura E2E. Tests unitarios (Vitest) y CI ya existen.
+- **Pendiente:** configurar secretos del backup y probar restauración; cobertura E2E. Tests unitarios (Vitest) y CI ya existen.
 - Figma tiene actualmente **una sola hoja**: `06 · Material 3 (Exploración)` (`31:2`). Las hojas originales Mobile/Desktop ya no están en el archivo.
 - Hay **7 pantallas M3** (5 móvil + 2 desktop), logo integrado y un sistema de componentes base.
 - Migración completada: botones, chips, app bars y bottom nav.
@@ -119,7 +119,7 @@ Al finalizar cada viaje solicitado, se entrega una **boleta / report** que respa
 - **Diseño EDP:** A4 vertical; propuesta en `docs/mockups/edp-propuesta.pdf`.
 - **Offline:** borrador local + outbox con Dexie; sincronización al recuperar conexión.
 - **Auditoría:** triggers Postgres + `audit_log` inmutable (usuario, fecha/hora, antes/después).
-- **Backups:** GitHub Actions diario + rclone → Google Drive (2 TB), cifrado con `age`.
+- **Backups:** workflow diario en GitHub Actions + scripts de exportación + rclone → Google Drive (2 TB), cifrado con `age`. Falta configurar secretos y probar la restauración.
 - **Hosting:** Cloudflare Pages Free con `app.leontribujuda.cl`.
 - **Costo:** US$0/mes; primer upgrade recomendado: Supabase Pro (US$25/mes) si se quieren backups gestionados.
 - Detalle, alternativas y riesgos en `docs/stack.md`; plantilla del documento en `docs/especificacion-edp.md`.
@@ -139,7 +139,7 @@ Al finalizar cada viaje solicitado, se entrega una **boleta / report** que respa
 
 ### Siguiente paso al retomar
 
-1. **Configurar backup diario a Google Drive** y deploy a Cloudflare Pages.
+1. **Configurar los secretos del backup**, ejecutar la primera copia, probar restauración y deploy a Cloudflare Pages.
 2. **Ampliar tests E2E** (Playwright): login, report, EDP/PDF, HES, pago y offline.
 3. **Cargar datos reales** (reports y representantes) y probar el cierre de mes con información real.
 4. **Terminar la migración de Figma** cuando se restablezca el cupo: cards, fields, navegación desktop, filtros/tabs.

@@ -18,6 +18,11 @@ coverage
 playwright-report
 test-results
 supabase/.temp
+
+# Backups locales
+backup/
+backup.tar.gz
+backup.tar.gz.age
 *.tsbuildinfo
 
 # Tooling local de agentes (no es código de la app)

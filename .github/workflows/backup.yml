@@ -1,0 +1,93 @@
+name: Backup diario
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/Santiago
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Instalar age y rclone
+        run: sudo apt-get update && sudo apt-get install -y age rclone
+      - run: npm ci
+      - name: Verificar secretos
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
+          AGE_PUBLIC_KEY: ${{ secrets.AGE_PUBLIC_KEY }}
+        run: |
+          missing=0
+          for name in SUPABASE_DB_URL SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY RCLONE_CONFIG AGE_PUBLIC_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "Falta el secreto $name"
+              missing=1
+            fi
+          done
+          exit $missing
+      - name: Dump SQL
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir -p backup
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/backup.sql
+      - name: Exportar JSON
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/export-json.mjs
+      - name: Exportar Storage
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/export-storage.mjs
+      - name: Generar manifest
+        run: node scripts/backup-manifest.mjs
+      - name: Empaquetar y cifrar
+        env:
+          AGE_PUBLIC_KEY: ${{ secrets.AGE_PUBLIC_KEY }}
+        run: |
+          tar -czf backup.tar.gz backup
+          age -r "$AGE_PUBLIC_KEY" -o backup.tar.gz.age backup.tar.gz
+          rm -f backup.tar.gz
+      - name: Configurar rclone
+        env:
+          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          mkdir -p "$HOME/.config/rclone"
+          umask 077
+          printf '%s' "$RCLONE_CONFIG" > "$HOME/.config/rclone/rclone.conf"
+      - name: Subir a Google Drive
+        run: |
+          DAY="$(date +%F)"
+          rclone copy backup.tar.gz.age "gdrive:LTJ-APP/backups/daily/$DAY/"
+          if [ "$(date +%d)" = "01" ]; then
+            rclone copy backup.tar.gz.age "gdrive:LTJ-APP/backups/monthly/$(date +%Y-%m)/"
+          fi
+      - name: Retención
+        run: |
+          rclone delete --min-age 90d "gdrive:LTJ-APP/backups/daily" || true
+          rclone rmdirs --leave-root "gdrive:LTJ-APP/backups/daily" || true
+          rclone delete --min-age 365d "gdrive:LTJ-APP/backups/monthly" || true
+          rclone rmdirs --leave-root "gdrive:LTJ-APP/backups/monthly" || true

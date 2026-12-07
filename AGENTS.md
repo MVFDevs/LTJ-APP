@@ -2,7 +2,7 @@
 
 ## Estado del repositorio
 
-- **MVP inicial con Supabase conectado**: app **Vite + React 19 + TypeScript + Tailwind 4 + PWA** en la raíz, con login real, sesión persistente, guard de rutas y layout responsive. La base remota tiene 13 tablas con RLS, 41 políticas, 19 triggers, vista `v_edp_estado` y bucket privado `edp`; los usuarios `martin@example.com` y `cesar@example.com` están creados, confirmados y con rol `admin`. Catálogos, **Reports CRUD**, **EDP/PDF con HES y pagos**, **alertas**, **auditoría** y **borrador/outbox offline** implementados y probados; faltan backup y cobertura E2E. Hay tests unitarios (Vitest) y CI.
+- **MVP inicial con Supabase conectado**: app **Vite + React 19 + TypeScript + Tailwind 4 + PWA** en la raíz, con login real, sesión persistente, guard de rutas y layout responsive. La base remota tiene 13 tablas con RLS, 41 políticas, 19 triggers, vista `v_edp_estado` y bucket privado `edp`; los usuarios `martin@example.com` y `cesar@example.com` están creados, confirmados y con rol `admin`. Catálogos, **Reports CRUD**, **EDP/PDF con HES y pagos**, **alertas**, **auditoría** y **borrador/outbox offline** implementados y probados; backup implementado pero pendiente de secretos/restauración, y falta cobertura E2E. Hay tests unitarios (Vitest) y CI.
 - No inventes comandos ni inicialices servicios sin confirmar. El stack está en `docs/stack.md`.
 - Comandos reales (PowerShell):
   - `npm.cmd install`
