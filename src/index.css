@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-canvas: #0b0f14;
+  --color-surface: #131922;
+  --color-elevated: #1c2430;
+  --color-line: #273244;
+
+  --color-gold: #d4a853;
+  --color-gold-soft: #e5c17b;
+  --color-gold-ink: #1a1206;
+  --color-gold-container: #3a2e17;
+
+  --color-ink: #f8fafc;
+  --color-ink-secondary: #a8b6c8;
+  --color-ink-muted: #8494aa;
+
+  --color-danger: #f87171;
+  --color-danger-container: #3a1518;
+  --color-warning: #f5b74e;
+  --color-warning-container: #3a2a0e;
+  --color-success: #4ade80;
+  --color-success-container: #12301f;
+  --color-info: #60a5fa;
+  --color-info-container: #14263d;
+
+  /* Puente para componentes shadcn/ui */
+  --color-background: #0b0f14;
+  --color-foreground: #f8fafc;
+  --color-card: #131922;
+  --color-card-foreground: #f8fafc;
+  --color-popover: #131922;
+  --color-popover-foreground: #f8fafc;
+  --color-primary: #d4a853;
+  --color-primary-foreground: #1a1206;
+  --color-secondary: #1c2430;
+  --color-secondary-foreground: #f8fafc;
+  --color-muted: #1c2430;
+  --color-muted-foreground: #8494aa;
+  --color-accent: #3a2e17;
+  --color-accent-foreground: #e5c17b;
+  --color-destructive: #f87171;
+  --color-destructive-foreground: #2a0b0b;
+  --color-border: #273244;
+  --color-input: #273244;
+  --color-ring: #d4a853;
+
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-dvh bg-canvas font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-gold) 35%, transparent);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) opacity(0.55);
+  }
+}
+
+@utility safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
