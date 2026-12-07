@@ -29,7 +29,9 @@ export function Sidebar() {
       </div>
 
       <nav className="mt-8 flex flex-1 flex-col gap-1" aria-label="Navegación principal">
-        {navItems.map((item) => {
+        {navItems
+          .filter((item) => !item.adminOnly || profile?.rol_codigo === 'admin')
+          .map((item) => {
           const Icon = item.icon
           return (
             <NavLink

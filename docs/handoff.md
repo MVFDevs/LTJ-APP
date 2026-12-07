@@ -11,7 +11,7 @@ Copiar y pegar al iniciar:
 Proyecto LTJ APP en C:\LTJ APP (Vite + React 19 + TS + Tailwind 4 + PWA + Supabase).
 Lee primero AGENTS.md y docs/handoff.md, y luego context.md.
 Estado: auth, catálogos, Reports CRUD, EDP/PDF con HES y pagos, alertas y borrador/outbox offline
-implementados y probados. Pending: vista de auditoría, backup a Google Drive, ampliar tests E2E y cerrar Figma.
+implementados y probados. Pending: backup a Google Drive, ampliar tests E2E y cerrar Figma.
 Usa npm.cmd / npx.cmd. No guardes contraseñas ni service_role en el repo.
 Antes de tocar esquema, carga la skill supabase-postgres-best-practices y revisa las tablas.
 No hagas commit sin confirmación. Siguiente tarea: <indicar aquí>.
@@ -92,6 +92,7 @@ La contraseña **no está guardada** en el repo ni en la documentación. El usua
 | `/login` | Login real con Supabase |
 | `/` | Inicio: KPIs, alertas y accesos rápidos |
 | `/alertas` | Todas las alertas |
+| `/auditoria` | Historial global y por registro (solo admin) |
 | `/reports` | Historial de reports, búsqueda y outbox |
 | `/reports/nuevo` | Nuevo report con borrador local |
 | `/reports/:id/editar` | Edición de report |
@@ -133,6 +134,7 @@ La contraseña **no está guardada** en el repo ni en la documentación. El usua
 - **HES:** número + fecha obligatorios (check en DB y validación en el formulario). Se actualiza el EDP.
 - **Pagos:** múltiples abonos; saldo = total − suma(pagos); se permite sobrepago. Solo admin. El `client_id` se genera una vez en el formulario, así que reintentar tras un error no duplica el pago.
 - **Alertas:** derivadas, no persistidas. Vencido, por vencer, HES pendiente (según `dias_alerta_hes` de la obra) y saldo parcial. Enlace a `/pagos?period=YYYY-MM`.
+- **Auditoría:** `/auditoria` solo admin; filtros por entidad, acción, fecha e ID de registro; detalle antes/después/metadata; paginación de 50. Enlaces “Historial” desde EDP y reports.
 - **Sesión/seguridad:** access token 120 s, refresh rotation activa y registro público cerrado. `IdleLogout` cierra la sesión tras 15 min sin actividad y al reabrir si el timestamp guardado está vencido.
 - **PWA:** `vite-plugin-pwa`; `devOptions.enabled=false`; precache de shell, fuentes, logo y chunks; Supabase `NetworkOnly`.
 
@@ -212,6 +214,7 @@ Verificado:
 | Pago parcial | OK, saldo y estado Parcial |
 | Alertas | OK con EDP vencido de prueba; Home y `/alertas` |
 | Enlace alerta → EDP | OK, abre el período correcto |
+| Auditoría | OK; 49 movimientos, filtros por entidad/acción y por ID, detalle JSON |
 | Borrador local | OK, se restauró tras recargar |
 | Envío offline | OK, quedó en outbox |
 | Sync al reconectar | OK, apareció en Reports |
@@ -223,7 +226,6 @@ Verificado:
 
 ## 6. Limitaciones y riesgos conocidos
 
-- **Sin vista de auditoría** todavía. `audit_log` ya se llena; falta UI.
 - **Sin backup automático** todavía. El plan y los pasos están en `docs/backup.md`; no está implementado.
 - **Tests unitarios y CI**: Vitest cubre `syncOutbox` (éxito, `client_id` repetido, conflicto de boleta y error de red), `registrarPago` y el cálculo de inactividad. Falta Playwright para login, EDP/PDF, HES, pagos y offline real. GitHub Actions corre lint, typecheck, test y build.
 - **Figma MCP bloqueado** por cupo. No bloquea el código.
@@ -244,24 +246,20 @@ Verificado:
 
 ## 7. Próximos pasos recomendados
 
-1. **Vista de auditoría**
-   - Página `/auditoria` solo admin.
-   - Historial por EDP/report y vista global con filtros por entidad, usuario y fecha.
-   - Usar `audit_log` (RLS: solo admin lee).
-2. **Backup diario a Google Drive**
+1. **Backup diario a Google Drive**
    - Implementar `docs/backup.md`: GitHub Actions + `supabase db dump` + JSON/PDFs + `age` + `rclone`.
    - Secretos: `SUPABASE_DB_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RCLONE_CONFIG`, `AGE_PUBLIC_KEY`.
    - Probar una restauración real.
-3. **Ampliar tests y CI**
-   - Ya existe Vitest para `syncOutbox` y `registrarPago`, más un workflow de lint/typecheck/test/build.
+2. **Ampliar tests y CI**
+   - Ya existe Vitest para `syncOutbox`, `registrarPago` y el cálculo de inactividad, más un workflow de lint/typecheck/test/build.
    - Falta Playwright: login, report, EDP/PDF, HES, pago y offline real.
    - Sumar tests de `formatCLP`, fechas, estados EDP y alertas.
-4. **Datos reales**
+3. **Datos reales**
    - Cargar representantes de obra.
    - Crear reports reales y probar el cierre de mes.
-5. **Figma**
+4. **Figma**
    - Cuando vuelva el cupo: cards, fields, sidebar, tabla y filtros. No crear páginas.
-6. **Mejoras opcionales**
+5. **Mejoras opcionales**
    - Editar `fecha_envio` en la UI.
    - Ajustes de firma/emisor.
    - “Generar todos” con ZIP.

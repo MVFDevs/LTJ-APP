@@ -1,5 +1,7 @@
-import { DownloadSimple, Plus, Receipt } from '@phosphor-icons/react'
+import { ClockCounterClockwise, DownloadSimple, Plus, Receipt } from '@phosphor-icons/react'
+import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
+import { buttonVariants } from '@/components/ui/button-variants'
 import { Card } from '@/components/ui/Card'
 import { Chip, type ChipTone } from '@/components/ui/Chip'
 import { formatCLP, formatDateCL } from '@/lib/format'
@@ -137,6 +139,13 @@ export function EdpCard({
           <DownloadSimple size={16} />
           {downloading ? 'Generando…' : 'PDF'}
         </Button>
+        <Link
+          to={`/auditoria?entidad=edp&id=${edp.id}`}
+          className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+        >
+          <ClockCounterClockwise size={16} />
+          Historial
+        </Link>
       </div>
 
       {activeForm === 'hes' ? (

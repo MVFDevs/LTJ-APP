@@ -1,15 +1,24 @@
 import { NavLink } from 'react-router'
 import { navItems } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
+import { useAuth } from '@/lib/use-auth'
 
 export function BottomNav() {
+  const { profile } = useAuth()
+  const items = navItems.filter((item) => !item.adminOnly || profile?.rol_codigo === 'admin')
+
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur lg:hidden"
       aria-label="Navegación principal"
     >
-      <div className="safe-bottom mx-auto grid max-w-lg grid-cols-4 px-2">
-        {navItems.map((item) => {
+      <div
+        className={cn(
+          'safe-bottom mx-auto grid max-w-lg px-2',
+          items.length === 5 ? 'grid-cols-5' : 'grid-cols-4',
+        )}
+      >
+        {items.map((item) => {
           const Icon = item.icon
           return (
             <NavLink

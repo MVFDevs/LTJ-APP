@@ -87,7 +87,17 @@ export function EditReportPage() {
       <PageHeader
         title="Editar report"
         subtitle={`Report #${data.numero} · ${formatDateCL(data.fecha)}`}
-        action={<Chip tone="neutral">Talonario físico</Chip>}
+        action={
+          <div className="flex flex-wrap items-center gap-2">
+            <Chip tone="neutral">Talonario físico</Chip>
+            <Link
+              to={`/auditoria?entidad=reports&id=${data.id}`}
+              className={cn(buttonVariants({ variant: 'outline', size: 'sm' }))}
+            >
+              Historial
+            </Link>
+          </div>
+        }
       />
       <ReportForm key={data.id} mode="edit" reportId={data.id} initial={initial} />
     </>

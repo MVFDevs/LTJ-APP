@@ -424,6 +424,12 @@ export function ReportsPage() {
                           </Button>
                         </div>
                       ) : null}
+                      <Link
+                        to={`/auditoria?entidad=reports&id=${report.id}`}
+                        className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+                      >
+                        Historial
+                      </Link>
                     </div>
                   </div>
                 ))}

@@ -169,7 +169,7 @@ Fuera del MVP: edición offline de datos existentes, resolución automática de 
 - **Documentos:** cada fila de `edp_pdf` registra versión, SHA-256, usuario y fecha; el trigger deja el evento. El PDF muestra usuario, fecha/hora y página; las descargas se registran con una RPC `registrar_descarga(pdf_id)`.
 - **Inmutabilidad:** `audit_log` no tiene políticas de update/delete para usuarios autenticados; solo el trigger (security definer) inserta. Así el log no se puede alterar desde la app.
 - **Login/logout:** se consultan en los logs de Supabase Auth; no se duplican en `audit_log` para no capturar eventos falsificables desde el cliente.
-- **UI:** pestaña "Historial" por EDP/report y una vista global de auditoría solo para `admin`.
+- **UI:** vista global `/auditoria` solo para `admin`, con filtros y enlaces de historial por EDP/report.
 - **Borrado controlado:** `activo` en catálogos, `anulado` en reports. Los pagos solo los corrige un `admin` y el trigger guarda el antes/después; se prefiere un registro de ajuste a un delete.
 
 ---
@@ -271,10 +271,10 @@ Esto se migra en Figma cuando el cupo MCP se restablezca; el código puede avanz
 3. ✅ Login real con Supabase, sesión persistente, guard de rutas y layout móvil/desktop.
 4. ✅ Reports CRUD + borrador/outbox offline con IndexedDB y sincronización automática.
 5. ✅ EDP: snapshot, PDF, Storage, HES y pagos parciales, probado end-to-end.
-6. ✅ Alertas de vencimiento, HES y saldo; pendiente vista de auditoría.
+6. ✅ Alertas de vencimiento, HES y saldo; auditoría global y por registro.
 7. PWA, backup diario a Google Drive, deploy a Cloudflare Pages con `app.leontribujuda.cl`.
 
-**Estado 07/12/2026:** pasos 1–6 completados (salvo la vista de auditoría). Login real, catálogos, Reports CRUD, borrador/outbox offline, EDP/PDF, HES, pagos y alertas probados contra Supabase. Tests unitarios (Vitest) y CI existen; falta auditoría visual, backup y cobertura E2E.
+**Estado 07/12/2026:** pasos 1–6 completados. Login real, catálogos, Reports CRUD, borrador/outbox offline, EDP/PDF, HES, pagos, alertas y auditoría probados contra Supabase. Tests unitarios (Vitest) y CI existen; falta backup y cobertura E2E.
 
 ---
 

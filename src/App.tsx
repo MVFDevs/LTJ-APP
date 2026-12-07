@@ -13,6 +13,9 @@ const ReportsPage = lazy(() =>
 const AlertsPage = lazy(() =>
   import('@/pages/AlertsPage').then((module) => ({ default: module.AlertsPage })),
 )
+const AuditPage = lazy(() =>
+  import('@/pages/AuditPage').then((module) => ({ default: module.AuditPage })),
+)
 const NewReportPage = lazy(() =>
   import('@/pages/NewReportPage').then((module) => ({ default: module.NewReportPage })),
 )
@@ -55,6 +58,7 @@ export default function App() {
             <Route element={<AppShell />}>
               <Route index element={<HomePage />} />
               <Route path="alertas" element={<AlertsPage />} />
+              <Route path="auditoria" element={<AuditPage />} />
               <Route path="reports" element={<ReportsPage />} />
               <Route path="reports/nuevo" element={<NewReportPage />} />
               <Route path="reports/:id/editar" element={<EditReportPage />} />

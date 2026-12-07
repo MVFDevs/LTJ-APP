@@ -15,8 +15,9 @@
 - **Reports:** crear, listar, editar y anular implementado y probado con login real.
 - **EDP:** generar por obra/período con snapshot, IVA 19 %, PDF en Storage, HES y pagos parciales. Flujo probado end-to-end; los datos de prueba se eliminaron y el historial quedó en `audit_log`.
 - **Alertas:** página `/alertas` y campana con badge; vencimientos, HES pendiente y saldo. Home muestra por cobrar y HES pendientes.
+- **Auditoría:** página `/auditoria` solo admin, con filtros por entidad/acción/fecha/ID y detalle antes/después; enlaces “Historial” desde EDP y reports.
 - **Offline:** borrador en IndexedDB con restauración al reabrir; outbox con sincronización automática al volver la conexión y reintento manual.
-- **Pendiente:** vista de auditoría y backup diario. Tests unitarios (Vitest) y CI ya existen; falta ampliar la cobertura E2E.
+- **Pendiente:** backup diario y cobertura E2E. Tests unitarios (Vitest) y CI ya existen.
 - Figma tiene actualmente **una sola hoja**: `06 · Material 3 (Exploración)` (`31:2`). Las hojas originales Mobile/Desktop ya no están en el archivo.
 - Hay **7 pantallas M3** (5 móvil + 2 desktop), logo integrado y un sistema de componentes base.
 - Migración completada: botones, chips, app bars y bottom nav.
@@ -138,8 +139,8 @@ Al finalizar cada viaje solicitado, se entrega una **boleta / report** que respa
 
 ### Siguiente paso al retomar
 
-1. **Implementar la vista de auditoría**: historial por EDP/report y vista global para admin.
-2. **Configurar backup diario a Google Drive** y deploy a Cloudflare Pages.
+1. **Configurar backup diario a Google Drive** y deploy a Cloudflare Pages.
+2. **Ampliar tests E2E** (Playwright): login, report, EDP/PDF, HES, pago y offline.
 3. **Cargar datos reales** (reports y representantes) y probar el cierre de mes con información real.
 4. **Terminar la migración de Figma** cuando se restablezca el cupo: cards, fields, navegación desktop, filtros/tabs.
 
