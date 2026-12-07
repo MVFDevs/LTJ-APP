@@ -9,6 +9,7 @@
 
 - El repositorio tiene un **MVP inicial** con Vite + React 19 + TypeScript + Tailwind 4 + PWA: layout responsive, login real con Supabase, guard de sesión y pantallas base de Inicio, Nuevo Report, Estados de Pago y Gestión.
 - **Supabase conectado:** 13 tablas con RLS, 41 políticas, 19 triggers, vista `v_edp_estado` y bucket privado `edp`; migraciones aplicadas vía MCP y `.env.local` configurado con la publishable key.
+- **Sesión:** access token 120 s, refresh rotation, registro público cerrado y auto-confirmación off; `IdleLogout` cierra la sesión a los 15 min de inactividad. En Free no hay time-box/inactivity del servidor.
 - **Usuarios:** `martin@example.com` y `cesar@example.com`, ambos `admin`, activos y con correo confirmado.
 - **Catálogos:** 4 constructoras, 4 obras, 2 camiones y 2 conductores cargados desde Supabase.
 - **Reports:** crear, listar, editar y anular implementado y probado con login real.

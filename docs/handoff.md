@@ -57,7 +57,8 @@ npm.cmd run preview
 - Dev: `http://127.0.0.1:5173`.
 - `.env.local` ya existe con `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. Está ignorado por Git.
 - `.env.example` es la plantilla. **No guardar `service_role` en el cliente.**
-- No hay commit pendiente hecho: el working tree contiene la app y los docs. Revisar `git status` antes de commitear.
+- **Auth config (07/12/2026):** access token **120 s**; refresh rotation ON (reuse 10 s); signup **OFF**; auto-confirm **OFF**. Time-box e inactivity son funciones Pro; en Free no se configuran.
+- El repo está en `main`; revisar `git status` antes de commitear cambios nuevos.
 
 ### Usuarios
 
@@ -132,6 +133,7 @@ La contraseña **no está guardada** en el repo ni en la documentación. El usua
 - **HES:** número + fecha obligatorios (check en DB y validación en el formulario). Se actualiza el EDP.
 - **Pagos:** múltiples abonos; saldo = total − suma(pagos); se permite sobrepago. Solo admin. El `client_id` se genera una vez en el formulario, así que reintentar tras un error no duplica el pago.
 - **Alertas:** derivadas, no persistidas. Vencido, por vencer, HES pendiente (según `dias_alerta_hes` de la obra) y saldo parcial. Enlace a `/pagos?period=YYYY-MM`.
+- **Sesión/seguridad:** access token 120 s, refresh rotation activa y registro público cerrado. `IdleLogout` cierra la sesión tras 15 min sin actividad y al reabrir si el timestamp guardado está vencido.
 - **PWA:** `vite-plugin-pwa`; `devOptions.enabled=false`; precache de shell, fuentes, logo y chunks; Supabase `NetworkOnly`.
 
 ---
@@ -223,7 +225,7 @@ Verificado:
 
 - **Sin vista de auditoría** todavía. `audit_log` ya se llena; falta UI.
 - **Sin backup automático** todavía. El plan y los pasos están en `docs/backup.md`; no está implementado.
-- **Tests unitarios y CI**: Vitest cubre `syncOutbox` (éxito, `client_id` repetido, conflicto de boleta y error de red) y `registrarPago`. Falta Playwright para login, EDP/PDF, HES, pagos y offline real. GitHub Actions corre lint, typecheck, test y build.
+- **Tests unitarios y CI**: Vitest cubre `syncOutbox` (éxito, `client_id` repetido, conflicto de boleta y error de red), `registrarPago` y el cálculo de inactividad. Falta Playwright para login, EDP/PDF, HES, pagos y offline real. GitHub Actions corre lint, typecheck, test y build.
 - **Figma MCP bloqueado** por cupo. No bloquea el código.
 - **`fecha_envio`** se fija al día de generación; no hay UI para editarla. Se puede actualizar en `edp`.
 - **Firma/emisor** es constante en `src/features/edp/config.ts` (`César Palma Alvarez`). La pantalla de ajustes queda pendiente.
@@ -233,6 +235,7 @@ Verificado:
 - **Dev sin service worker:** en `npm run dev` las rutas lazy no están precacheadas. Para probar offline como producción usar `npm run build && npm run preview`.
 - **Persistencia offline:** solo se persisten los catálogos. La lista de reports puede fallar offline; la outbox sí funciona.
 - **Atribución de outbox:** el sync inserta con la sesión actual. Si otro usuario inicia sesión en el mismo dispositivo, el report se atribuye a esa sesión. Para 2 admins en dispositivos personales es aceptable.
+- **Sesión en Free:** Supabase no permite time-box ni inactivity timeout en Free. El cierre por inactividad es del cliente (15 min); si la pestaña/app queda cerrada, el refresh token sigue en `localStorage` hasta que se reabra y el chequeo lo revoque. El access token dura 120 s.
 - **KPI “Reports del mes”** usa el mes calculado al cargar el módulo; si la app queda abierta al cambiar de mes, recargar.
 - **Descarga PDF** usa una pestaña/ventana para el PDF; verificar que el navegador no bloquee popups.
 - **3 warnings intencionales** de seguridad definer; no son vulnerabilidades prácticas, pero revisar si se mueven a un schema privado.

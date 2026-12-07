@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router'
+import { IdleLogout } from '@/components/IdleLogout'
 import { OutboxSync } from '@/components/OutboxSync'
 import { BottomNav } from './BottomNav'
 import { Sidebar } from './Sidebar'
@@ -8,6 +9,7 @@ export function AppShell() {
   return (
     <div className="min-h-dvh bg-canvas lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       <OutboxSync />
+      <IdleLogout />
       <Sidebar />
       <div className="flex min-h-dvh flex-col">
         <TopBar />

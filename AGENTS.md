@@ -53,6 +53,7 @@
 - `.opencode/skills/` contiene skills locales de OpenCode (incluye `impeccable` y `ui-ux-pro-max`); `.impeccable/` guarda la configuración del detector de diseño.
 - Impeccable está instalado, pero OpenCode no tiene hook automático soportado: el detector se ejecuta de forma manual desde el skill al editar UI. `.impeccable/config.local.json` es local; no commitearlo.
 - **MCP Supabase:** autenticado y conectado al proyecto `curjpslvcgmlnojainxa`. Configurado en `C:\Users\Martin\.config\opencode\opencode.json`; si vuelve a pedir auth, usar `/mcps` → `supabase`, no `opencode mcp auth` desde la shell.
+- **Seguridad de sesión:** access token 120 s, refresh rotation, signup cerrado y auto-confirmación off. `IdleLogout` cierra a los 15 min de inactividad. Time-box/inactivity de Supabase son Pro.
 - **Skills Supabase:** instalados en `.agents/skills/supabase` y `.agents/skills/supabase-postgres-best-practices`. Cargar `supabase-postgres-best-practices` antes de tocar esquema/RLS y `supabase` para Auth, Storage o MCP.
 
 ## Convenciones

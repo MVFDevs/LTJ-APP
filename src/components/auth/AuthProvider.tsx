@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { AuthContext, type AuthContextValue, type Profile } from '@/lib/auth-context'
+import { clearActivity, touchActivity } from '@/lib/idle'
 import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 
 type ProfileState = {
@@ -67,10 +68,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signIn: async (email, password) => {
         if (!supabase) return { error: 'Supabase no está configurado.' }
         const { error } = await supabase.auth.signInWithPassword({ email, password })
+        if (!error) touchActivity()
         return { error: error?.message ?? null }
       },
       signOut: async () => {
         if (!supabase) return
+        clearActivity()
         await supabase.auth.signOut()
       },
     }),
