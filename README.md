@@ -1,6 +1,15 @@
 # LTJ APP
 
-PWA móvil + desktop para la gestión de transporte de carga de **León Tribu Judá**: reports en terreno, Estados de Pago en PDF, HES, plazos y pagos parciales.
+PWA móvil + desktop para la gestión de transporte de carga de **León Tribu Judá**: reports en terreno, Estados de Pago en PDF, HES, plazos, pagos parciales, alertas, auditoría y respaldo diario.
+
+## Funcionalidad
+
+- **Reports / boletas** con borrador local y cola offline.
+- **EDP** por obra y período, PDF en Storage, HES y pagos parciales.
+- **Alertas** de vencimiento, HES pendiente y saldo.
+- **Auditoría** global y por registro, solo administradores.
+- **PWA** instalable, con cierre de sesión por inactividad.
+- **Backup diario** cifrado a Google Drive (workflow + scripts).
 
 ## Stack
 
@@ -27,6 +36,17 @@ npm.cmd run dev
 
 La app queda en `http://localhost:5173`.
 
+## Probar la PWA en el teléfono
+
+El service worker solo se activa en el build de producción. Para probar la instalación y el modo offline:
+
+```powershell
+npm.cmd run build
+npm.cmd run preview -- --host 127.0.0.1 --port 4173
+```
+
+Luego servir ese preview por HTTPS con un túnel (`cloudflared tunnel --url http://127.0.0.1:4173`) o usar `adb reverse tcp:4173 tcp:4173` en Android. La configuración `preview.allowedHosts` de `vite.config.ts` ya permite los túneles de `trycloudflare.com`. Detalle en `docs/pwa.md`.
+
 ## Comandos
 
 | Comando | Descripción |
@@ -42,7 +62,7 @@ La app queda en `http://localhost:5173`.
 
 1. Crear un proyecto en Supabase.
 2. Aplicar todas las migraciones de `supabase/migrations/` en orden (o `supabase db push`).
-3. Copiar `Project URL` y `anon key` a `.env.local`.
+3. Copiar `Project URL` y la **publishable key** a `.env.local`.
 4. Crear los 2 usuarios desde Authentication y asignarles el rol `admin` en `public.profiles`.
 
 Ver `supabase/README.md` para el detalle.

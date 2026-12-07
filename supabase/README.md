@@ -79,5 +79,5 @@ Si `v_edp_estado` no devuelve filas, es normal: aún no hay EDP.
 - Auth real implementado en la app (login, sesión persistente, guard de rutas y logout).
 - `.env.local` configurado con la publishable key.
 - Usuarios `martin@example.com` y `cesar@example.com` creados, confirmados y con rol `admin`.
-- Catálogos cargados, **Reports CRUD**, **EDP/PDF con HES y pagos**, **alertas** y **borrador/outbox offline** implementados y probados.
+- Catálogos cargados, **Reports CRUD**, **EDP/PDF con HES y pagos**, **alertas**, **auditoría** y **borrador/outbox offline** implementados y probados. Backup implementado; faltan secretos y prueba de restauración.
 - Siguiente: configurar secretos del backup, probar restauración y ampliar cobertura E2E.

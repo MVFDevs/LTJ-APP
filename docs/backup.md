@@ -64,7 +64,7 @@ Consumo estimado: **3–5 minutos diarios** (~150 min/mes), dentro de los 2.000 
 
 1. Generar el par de claves: `age-keygen -o age.txt`. Guardar la clave privada en el gestor de contraseñas y copiar la pública a `AGE_PUBLIC_KEY`.
 2. Configurar `rclone` con el remote `gdrive` y copiar `rclone.conf` completo a `RCLONE_CONFIG`.
-3. Crear los 5 secretos en GitHub Actions (tabla de la sección 4).
+3. Crear los 5 secretos en GitHub Actions (tabla de la sección 4). Mientras falten, el run programado falla en el paso **Verificar secretos**; configurarlos o desactivar el workflow hasta terminar.
 4. Ejecutar el workflow con **Run workflow**.
 5. Verificar que aparezca `gdrive:LTJ-APP/backups/daily/YYYY-MM-DD/backup.tar.gz.age`.
 6. Descargar el archivo, descifrarlo con la clave privada y revisar `manifest.json`.

@@ -40,7 +40,7 @@
 | PDF | **@react-pdf/renderer en cliente + Supabase Storage** | ExcelJS, Puppeteer, pdf-lib |
 | Hosting | **Cloudflare Pages Free + `app.leontribujuda.cl`** | Vercel (Hobby prohíbe uso comercial) |
 | Backups | **GitHub Actions diario + rclone → Google Drive (2 TB)** | Supabase Pro |
-| Tests | **Vitest + Playwright + Supabase local** | — |
+| Tests | **Vitest (15 unitarios) + Playwright (pendiente)** | — |
 | Costo | **US$0/mes** | ~US$45/mes con Vercel Pro + Supabase Pro |
 
 **Cambio principal:** el entregable es **PDF**, no `.xlsx`. Eso elimina ExcelJS y la necesidad de un runtime Node en servidor. La app vive como SPA estática + Supabase, sin servidor propio.
@@ -274,7 +274,7 @@ Esto se migra en Figma cuando el cupo MCP se restablezca; el código puede avanz
 6. ✅ Alertas de vencimiento, HES y saldo; auditoría global y por registro.
 7. PWA ✅; backup diario implementado (faltan secretos y restauración); deploy a Cloudflare Pages pendiente con `app.leontribujuda.cl`.
 
-**Estado 07/12/2026:** pasos 1–6 completados. Login real, catálogos, Reports CRUD, borrador/outbox offline, EDP/PDF, HES, pagos, alertas y auditoría probados contra Supabase. Tests unitarios (Vitest) y CI existen; backup implementado, faltan secretos/restauración y cobertura E2E.
+**Estado 07/12/2026:** pasos 1–6 completados. Login real, catálogos, Reports CRUD, borrador/outbox offline, EDP/PDF, HES, pagos, alertas y auditoría probados contra Supabase. Hay **15 tests unitarios (Vitest)** y CI; backup implementado, faltan secretos/restauración y cobertura E2E. La instalación PWA y las confirmaciones nativas se incorporaron en el commit `1423d95`.
 
 ---
 

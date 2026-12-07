@@ -122,7 +122,7 @@ Mínimos:
 - **Status chip**: texto override; el tono define color/fondo.
 - **App bar Home**: logo + título/subtítulo + notificación.
 - **App bar Back**: flecha + título/subtítulo, sin campana.
-- **Bottom nav**: 4 destinos; indicador activo tipo pill.
+- **Bottom nav**: 4 destinos base; 5 para admin (incluye Auditoría); indicador activo tipo pill.
 
 ---
 
@@ -154,6 +154,8 @@ Todas en la hoja **`06 · Material 3 (Exploración)`** (`31:2`).
 | `Sistema · Componentes M3` | `57:90` | Variables, tipografía, botones, icon buttons, fields, chips |
 | `Componentes fuente LTJ` | `57:44` | Component sets fuente |
 | `Navegación fuente LTJ` | — | App bar, bottom nav, notificación |
+
+> La app implementa además `/alertas`, `/auditoria`, el historial por EDP/report, el botón de instalación PWA y las confirmaciones con `<dialog>` usando los mismos componentes. Esos flujos no tienen frame propio en Figma.
 
 ---
 
@@ -187,7 +189,7 @@ Todas en la hoja **`06 · Material 3 (Exploración)`** (`31:2`).
 5. **Pagos y auditoría**:
    - Diálogo "Registrar pago" con monto, fecha y nota (pagos parciales).
    - Doble estado visible: plazo (`Al día`/`Por vencer`/`Vencido`) y cobro (`Sin pago`/`Parcial`/`Pagado`), más saldo.
-   - Pestaña "Historial" por EDP/report y vista global de auditoría para admin.
+   - Vista global `/auditoria` y enlaces de historial por EDP/report implementados; no hay frame en Figma.
 
 ### Bloqueo actual
 

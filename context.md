@@ -8,7 +8,7 @@
 ## 0. Estado actual
 
 - El repositorio tiene un **MVP inicial** con Vite + React 19 + TypeScript + Tailwind 4 + PWA: layout responsive, login real con Supabase, guard de sesión y pantallas base de Inicio, Nuevo Report, Estados de Pago y Gestión.
-- **Supabase conectado:** 13 tablas con RLS, 41 políticas, 19 triggers, vista `v_edp_estado` y bucket privado `edp`; migraciones aplicadas vía MCP y `.env.local` configurado con la publishable key.
+- **Supabase conectado:** 13 tablas con RLS, 41 políticas, 19 triggers en `public` (+1 en `auth.users`), vista `v_edp_estado` y bucket privado `edp`; migraciones aplicadas vía MCP y `.env.local` configurado con la publishable key.
 - **Sesión:** access token 120 s, refresh rotation, registro público cerrado y auto-confirmación off; `IdleLogout` cierra la sesión a los 15 min de inactividad. En Free no hay time-box/inactivity del servidor.
 - **Usuarios:** `martin@example.com` y `cesar@example.com`, ambos `admin`, activos y con correo confirmado.
 - **Catálogos:** 4 constructoras, 4 obras, 2 camiones y 2 conductores cargados desde Supabase.
@@ -17,7 +17,8 @@
 - **Alertas:** página `/alertas` y campana con badge; vencimientos, HES pendiente y saldo. Home muestra por cobrar y HES pendientes.
 - **Auditoría:** página `/auditoria` solo admin, con filtros por entidad/acción/fecha/ID y detalle antes/después; enlaces “Historial” desde EDP y reports.
 - **Offline:** borrador en IndexedDB con restauración al reabrir; outbox con sincronización automática al volver la conexión y reintento manual.
-- **Pendiente:** configurar secretos del backup y probar restauración; cobertura E2E. Tests unitarios (Vitest) y CI ya existen.
+- **Pendiente:** probar la instalación PWA en el teléfono, configurar secretos del backup y probar restauración; cobertura E2E. Tests unitarios (Vitest) y CI ya existen.
+- **Commits:** `1423d95` incorpora `InstallAppButton`, `confirmDialog`, `jsdom`, ajustes de login/report, `vite.config.ts` y `.gitignore`; los docs actualizados van en el commit siguiente. Working tree limpio. Ver `docs/handoff.md` §6.
 - Figma tiene actualmente **una sola hoja**: `06 · Material 3 (Exploración)` (`31:2`). Las hojas originales Mobile/Desktop ya no están en el archivo.
 - Hay **7 pantallas M3** (5 móvil + 2 desktop), logo integrado y un sistema de componentes base.
 - Migración completada: botones, chips, app bars y bottom nav.
@@ -131,7 +132,7 @@ Al finalizar cada viaje solicitado, se entrega una **boleta / report** que respa
 ## 6. Entorno y próximos pasos
 
 - **Herramientas locales instaladas:** Git `2.56.1`, Node.js `v26.14.0`, Antigravity CLI (`agy`). *(En PowerShell usar `npm.cmd`/`npx.cmd` si los `.ps1` están bloqueados por ExecutionPolicy).*
-- **Comandos de la app:** `npm.cmd run dev`, `npm.cmd run build`, `npm.cmd run lint`, `npm.cmd run typecheck`.
+- **Comandos de la app:** `npm.cmd run dev`, `npm.cmd run build`, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run test`, `npm.cmd run preview`.
 - **Repositorio:** `https://github.com/MVFDevs/LTJ-APP.git` (rama `main`, autenticación HTTPS con Git Credential Manager).
 - **Dominio:** `leontribujuda.cl`; la app se publicará en `app.leontribujuda.cl` vía Cloudflare Pages.
 - **MCP Figma:** conectado vía `opencode.json`; autenticado con la cuenta de Martin Vallejos. Actualmente limitado por el cupo de llamadas del plan Starter.
@@ -139,10 +140,11 @@ Al finalizar cada viaje solicitado, se entrega una **boleta / report** que respa
 
 ### Siguiente paso al retomar
 
-1. **Configurar los secretos del backup**, ejecutar la primera copia, probar restauración y deploy a Cloudflare Pages.
-2. **Ampliar tests E2E** (Playwright): login, report, EDP/PDF, HES, pago y offline.
-3. **Cargar datos reales** (reports y representantes) y probar el cierre de mes con información real.
-4. **Terminar la migración de Figma** cuando se restablezca el cupo: cards, fields, navegación desktop, filtros/tabs.
+1. **Probar la instalación PWA en el teléfono** (commit `1423d95`) y revisar si el texto “Juda” sin tilde es intencional o debe volver a “Judá”.
+2. **Configurar los secretos del backup**, ejecutar la primera copia, probar restauración y deploy a Cloudflare Pages.
+3. **Ampliar tests E2E** (Playwright): login, report, EDP/PDF, HES, pago y offline.
+4. **Cargar datos reales** (reports y representantes) y probar el cierre de mes con información real.
+5. **Terminar la migración de Figma** cuando se restablezca el cupo: cards, fields, navegación desktop, filtros/tabs.
 
 ### Cómo retomar en otra sesión
 

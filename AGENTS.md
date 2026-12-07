@@ -2,7 +2,7 @@
 
 ## Estado del repositorio
 
-- **MVP inicial con Supabase conectado**: app **Vite + React 19 + TypeScript + Tailwind 4 + PWA** en la raíz, con login real, sesión persistente, guard de rutas y layout responsive. La base remota tiene 13 tablas con RLS, 41 políticas, 19 triggers, vista `v_edp_estado` y bucket privado `edp`; los usuarios `martin@example.com` y `cesar@example.com` están creados, confirmados y con rol `admin`. Catálogos, **Reports CRUD**, **EDP/PDF con HES y pagos**, **alertas**, **auditoría** y **borrador/outbox offline** implementados y probados; backup implementado pero pendiente de secretos/restauración, y falta cobertura E2E. Hay tests unitarios (Vitest) y CI.
+- **MVP inicial con Supabase conectado**: app **Vite + React 19 + TypeScript + Tailwind 4 + PWA** en la raíz, con login real, sesión persistente, guard de rutas y layout responsive. La base remota tiene 13 tablas con RLS, 41 políticas, 19 triggers en `public` (+1 en `auth.users`), vista `v_edp_estado` y bucket privado `edp`; los usuarios `martin@example.com` y `cesar@example.com` están creados, confirmados y con rol `admin`. Catálogos, **Reports CRUD**, **EDP/PDF con HES y pagos**, **alertas**, **auditoría** y **borrador/outbox offline** implementados y probados; backup implementado pero pendiente de secretos/restauración, y falta cobertura E2E. Hay **15 tests unitarios (Vitest)** y CI. La instalación PWA (`InstallAppButton`), las confirmaciones nativas (`confirmDialog`), `jsdom` y los ajustes de login/report/`vite.config.ts` se incorporaron en el commit `1423d95`; working tree limpio.
 - No inventes comandos ni inicialices servicios sin confirmar. El stack está en `docs/stack.md`.
 - Comandos reales (PowerShell):
   - `npm.cmd install`
@@ -27,7 +27,10 @@
 - `src/pages/` — pantallas (login, inicio, nuevo report, pagos, gestión, alertas, auditoría).
 - `src/components/layout/` — shell responsive: sidebar desktop y bottom nav móvil.
 - `src/components/ui/` — Button, Card, Chip, Field, Logo, PageHeader.
-- `src/lib/` — Supabase, formato CLP/fechas, navegación y utilidades.
+- `src/components/InstallAppButton.tsx` — instalación PWA (`beforeinstallprompt` / `navigator.install`).
+- `src/lib/confirm.ts` — confirmación con `<dialog>` nativo.
+- `src/lib/` — Supabase, formato CLP/fechas, navegación, inactividad y utilidades.
+- `scripts/` y `.github/workflows/` — backup diario y CI.
 - `public/brand/`, `public/icons/`, `public/fonts/` — logo, iconos PWA y Roboto para PDF.
 
 ## Diseño y Figma
@@ -54,11 +57,15 @@
 - Impeccable está instalado, pero OpenCode no tiene hook automático soportado: el detector se ejecuta de forma manual desde el skill al editar UI. `.impeccable/config.local.json` es local; no commitearlo.
 - **MCP Supabase:** autenticado y conectado al proyecto `curjpslvcgmlnojainxa`. Configurado en `C:\Users\Martin\.config\opencode\opencode.json`; si vuelve a pedir auth, usar `/mcps` → `supabase`, no `opencode mcp auth` desde la shell.
 - **Seguridad de sesión:** access token 120 s, refresh rotation, signup cerrado y auto-confirmación off. `IdleLogout` cierra a los 15 min de inactividad. Time-box/inactivity de Supabase son Pro.
+- **Repo público:** `MVFDevs/LTJ-APP`. No commitear secretos; `.env.local`, `.agents/`, `.opencode/`, `.impeccable/` y `.mwgrc` están ignorados.
+- **Probar PWA en teléfono:** `npm.cmd run build` + `npm.cmd run preview -- --host 127.0.0.1 --port 4173` + `cloudflared tunnel --url http://127.0.0.1:4173` (o `adb reverse`). `vite.config.ts` ya permite `preview.allowedHosts: ['.trycloudflare.com']`. Cerrar el túnel al terminar.
+- **Backup:** workflow `.github/workflows/backup.yml` + scripts; faltan los 5 secretos y la prueba de restauración. Ver `docs/backup.md`.
 - **Skills Supabase:** instalados en `.agents/skills/supabase` y `.agents/skills/supabase-postgres-best-practices`. Cargar `supabase-postgres-best-practices` antes de tocar esquema/RLS y `supabase` para Auth, Storage o MCP.
 
 ## Convenciones
 
 - Documentación y copy de UI en **español (Chile)**; montos en **CLP** con puntos de miles.
 - Mantener el vocabulario del dominio de `context.md`: `report`/`boleta`, `obra`, `constructora`, `EDP`, `HES`, `plazo de pago`.
-- Antes de commitear, revisar `git status`: `.agents/`, `.opencode/`, `.impeccable/`, `assets/` y `docs/` están sin trackear.
-- Los comandos reales están en la sección de estado; agregar `test` cuando exista una suite.
+- Antes de commitear, revisar `git status`: `.agents/`, `.opencode/`, `.impeccable/` y `.mwgrc` están ignorados. **No commitear sin confirmación.**
+- Los comandos reales están en la sección de estado; `test` y `preview` ya existen.
+- Cerrar túneles, preview y la sesión del dashboard de Supabase al terminar una sesión de pruebas.
