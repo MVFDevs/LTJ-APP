@@ -29,6 +29,7 @@ backup.tar.gz.age
 .agents/
 .opencode/
 .impeccable/
+.mwgrc
 Thumbs.db
 
 # Editor directories and files

@@ -11,6 +11,7 @@ import {
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
+import { InstallAppButton } from '@/components/InstallAppButton'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
@@ -77,7 +78,7 @@ export function LoginPage() {
             className="h-24 w-24 rounded-2xl"
           />
           <p className="mt-8 text-[11px] font-medium tracking-[0.18em] text-gold uppercase">
-            León Tribu Judá
+            León Tribu Juda
           </p>
           <h1 className="mt-3 max-w-md text-4xl font-medium tracking-tight text-ink">
             El cierre de mes, sin perseguir planillas.
@@ -113,7 +114,7 @@ export function LoginPage() {
             <Logo size={40} />
             <div>
               <p className="text-sm font-medium tracking-[0.12em] text-ink uppercase">LTJ APP</p>
-              <p className="text-[11px] text-ink-muted">León Tribu Judá</p>
+              <p className="text-[11px] text-ink-muted">León Tribu Juda</p>
             </div>
           </div>
 
@@ -128,12 +129,12 @@ export function LoginPage() {
               Usa tu correo y contraseña para continuar.
             </p>
 
-            <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
+            <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
               <Field
                 id="email"
                 label="Correo"
                 type="email"
-                autoComplete="email"
+                autoComplete="username"
                 placeholder="tucorreo@leontribujuda.cl"
                 leading={<EnvelopeSimple size={18} />}
                 value={email}
@@ -213,9 +214,12 @@ export function LoginPage() {
             </p>
           </Card>
 
-          <p className="mt-6 text-center text-[11px] leading-4 text-ink-muted">
-            PWA instalable en Android y PC · León Tribu Judá
-          </p>
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <InstallAppButton />
+            <p className="text-center text-[11px] leading-4 text-ink-muted">
+              PWA instalable en Android y PC · León Tribu Judá
+            </p>
+          </div>
         </div>
       </section>
     </div>

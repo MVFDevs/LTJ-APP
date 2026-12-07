@@ -20,6 +20,7 @@ import {
 } from '@/features/edp/period'
 import { mapReportError } from '@/features/reports/errors'
 import type { ReportListRow } from '@/features/reports/types'
+import { confirmDialog } from '@/lib/confirm'
 import { db, type OutboxItem } from '@/lib/db'
 import { formatCLP, formatDateCL } from '@/lib/format'
 import { removeOutboxItem, retryOutboxWithNumero, syncOutbox } from '@/lib/offline'
@@ -155,10 +156,11 @@ export function ReportsPage() {
     },
   })
 
-  function handleAnnul(report: ReportListRow) {
-    const confirmed = window.confirm(
-      `¿Anular el report #${report.numero} de ${report.obra?.nombre ?? 'la obra'}?`,
-    )
+  async function handleAnnul(report: ReportListRow) {
+    const confirmed = await confirmDialog({
+      title: `¿Anular el report #${report.numero} de ${report.obra?.nombre ?? 'la obra'}?`,
+      confirmLabel: 'Anular',
+    })
     if (!confirmed) return
     annul.mutate(report.id)
   }
@@ -306,8 +308,12 @@ export function ReportsPage() {
                       variant="ghost"
                       size="sm"
                       className="text-danger hover:bg-danger-container hover:text-danger"
-                      onClick={() => {
-                        if (!window.confirm('¿Descartar este report pendiente?')) return
+                      onClick={async () => {
+                        const confirmed = await confirmDialog({
+                          title: '¿Descartar este report pendiente?',
+                          confirmLabel: 'Descartar',
+                        })
+                        if (!confirmed) return
                         if (item.id) void removeOutboxItem(item.id)
                       }}
                     >

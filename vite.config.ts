@@ -12,6 +12,7 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['brand/ltj-lion.svg', 'brand/logo-edp.png', 'icons/apple-touch-icon.png'],
       manifest: {
+        id: '/',
         name: 'LTJ APP — León Tribu Judá',
         short_name: 'LTJ APP',
         description: 'Gestión de transporte, reports y estados de pago',
@@ -60,5 +61,8 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 1400,
+  },
+  preview: {
+    allowedHosts: ['.trycloudflare.com'],
   },
 })
